@@ -1,0 +1,12 @@
+{
+  "r2": 0.8881,
+  "mae": 106016.6,
+  "rmse": 311118.0,
+  "test": 10200,
+  "egitim": 40813,
+  "toplam": 51013,
+  "ham_kayit": 52051,
+  "temel_mae": 146793.58,
+  "model_donem": "Aralık 2025",
+  "para_birimi": "TRY"
+}

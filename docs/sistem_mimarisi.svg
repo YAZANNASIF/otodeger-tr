@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" role="img" aria-label="OtoDeğer TR sistem mimarisi">
+<title>OtoDeğer TR sistem mimarisi</title>
+<rect width="1000" height="450" rx="24" fill="#f4f8f2"/>
+<g font-family="Arial,sans-serif" fill="#102820"><text x="42" y="61" font-size="29" font-weight="bold">OtoDeğer TR · Sistem mimarisi</text><text x="42" y="91" font-size="15">Yerel kurulum · Aralık 2025 Türkiye ilan verisi · Türk lirası</text></g>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#44765c"/></marker></defs>
+<g fill="white" stroke="#a9c4af" stroke-width="2">
+<rect x="42" y="155" width="225" height="99" rx="14"/><rect x="387" y="155" width="225" height="99" rx="14"/><rect x="732" y="155" width="225" height="99" rx="14"/><rect x="387" y="335" width="225" height="74" rx="14"/>
+</g>
+<g stroke="#44765c" stroke-width="2" fill="none" marker-end="url(#arr)" marker-start="url(#arr)"><path d="M273 206H380"/><path d="M618 206H725"/><path d="M500 261V328"/></g>
+<g font-family="Arial,sans-serif" fill="#142b22" text-anchor="middle"><text x="155" y="188" font-size="20" font-weight="bold">Tarayıcı</text><text x="155" y="218" font-size="14">Araç formu / Tahmin geçmişi</text><text x="500" y="188" font-size="20" font-weight="bold">Flask / Python</text><text x="500" y="218" font-size="14">Doğrulama ve fiyat tahmini</text><text x="845" y="188" font-size="20" font-weight="bold">PostgreSQL</text><text x="845" y="218" font-size="14">İlan, araç, model ve tahmin</text><text x="500" y="362" font-size="18" font-weight="bold">Random Forest</text><text x="500" y="390" font-size="14">Eğitim ve sayısal tahmin</text><text x="325" y="194" font-size="12">Yerel HTTP</text><text x="672" y="194" font-size="12">psycopg / SQL</text></g>
+<text x="44" y="371" font-family="Arial,sans-serif" font-size="14" fill="#355444">XLSX → doğrulama → SQL COPY</text><text x="44" y="396" font-family="Arial,sans-serif" font-size="14" fill="#355444">Modelin girdisi XLSX değil, PostgreSQL’dir.</text>
+</svg>

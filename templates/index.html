@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102820"><title>OtoDeğer TR · İkinci el ilan fiyatı</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+<script defer src="{{ url_for('static',filename='app.js') }}"></script>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="brand" href="/"><span class="brandmark">₺</span> OtoDeğer <b>TR</b></a><nav aria-label="Sayfa bölümleri"><a href="#hesapla">Tahmin</a><a href="#performans">Model</a><a href="#gecmis">Geçmiş</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap hero-inner">
+<div><p class="eyebrow"><i></i> TÜRKİYE İKİNCİ EL ARAÇ PİYASASI</p>
+<h1>Bir aracın ilan fiyatı<br><em>ne olabilir?</em></h1>
+<p class="lede">Aracın özelliklerini seçin. Model, Türkiye’deki geçmiş ilanlardan öğrendiği fiyatı Türk lirasıyla tahmin etsin.</p>
+<a class="action" href="#hesapla">Fiyat tahminine başla <span aria-hidden="true">+</span></a></div>
+<div class="hero-viz" aria-hidden="true">
+<svg viewBox="0 0 300 150" fill="none"><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" stroke="#d2ead7" opacity=".13"/></pattern></defs><rect width="300" height="150" fill="url(#g)"/><path d="M25 104l13-22 55-11 33-31q10-9 27-9h53q20 0 29 11l25 33 18 10 5 19v11h-27m-45 0H100m-43 0H28l-3-11Z" stroke="#d2f5cc" stroke-width="2"/><path d="M108 72l24-24q7-7 23-7h49q15 0 23 8l17 24H108Z" stroke="#81b99a" stroke-width="2"/><path d="M171 42v29m-35 13h14m62 0h14" stroke="#81b99a" stroke-width="2"/><circle cx="78" cy="111" r="21" stroke="#d2f5cc" stroke-width="2"/><circle cx="233" cy="111" r="21" stroke="#d2f5cc" stroke-width="2"/><circle cx="78" cy="111" r="9" stroke="#81b99a"/><circle cx="233" cy="111" r="9" stroke="#81b99a"/></svg>
+<div class="viz-cap"><span>VERİ DÖNEMİ</span><strong>Aralık 2025</strong></div></div>
+</div></section>
+<div class="wrap">
+<div class="snapshot"><span>✳</span><p><strong>Tarihsel ilan tahmini.</strong> Satış fiyatı veya bugünkü piyasa değeri değildir. Veriler Aralık 2025 dönemine aittir.</p></div>
+<section id="hesapla" class="workbench" aria-labelledby="hesapla-title">
+<div class="panel"><p class="section-no">01 / ARAÇ BİLGİLERİ</p><h2 id="hesapla-title">Aracınızı tanımlayın</h2><p class="muted">Yalnızca veri setinde bulunan araç ve model yılları listelenir.</p>
+{% if error %}<p class="warn" role="alert">Geçerli bir araç, model yılı ve kilometre seçin.</p>{% endif %}
+{% if run %}
+<form method="post" action="/tahmin" id="arac-form">
+<div class="fields">
+<label>Marka<select id="marka" required><option value="">Marka seçin</option></select></label>
+<label>Seri<select id="seri" required disabled><option value="">Önce marka seçin</option></select></label>
+<label class="wide">Model · Yakıt · Vites<select id="arac_id" name="arac_id" required disabled><option value="">Önce seri seçin</option></select></label>
+<label>Model yılı<select id="yil" name="yil" required disabled><option value="">Önce model seçin</option></select></label>
+<label>Kilometre (km)<input id="kilometre" name="kilometre" type="number" min="0" max="600000" step="1" value="100000" required></label>
+</div><button type="submit" class="primary" id="tahmin-btn" disabled>Fiyatı tahmin et <span aria-hidden="true">+</span></button>
+<p id="form-note" class="muted hint" aria-live="polite"></p>
+</form>
+{% else %}<p class="warn">Henüz eğitim tamamlanmadı. Önce baslat.py ile veriyi içe aktarın ve modeli eğitin.</p>{% endif %}
+</div>
+<div class="panel result" id="sonuc"><p class="section-no">02 / FİYAT TAHMİNİ</p>
+{% if selected %}
+<p class="saved">● PostgreSQL’e kaydedildi · #{{ selected.tahmin_id }}</p><h2>{{ selected.marka }} {{ selected.seri }}</h2>
+<p class="muted">{{ selected.model }} · {{ selected.yil }} · {{ selected.kilometre|sayi }} km</p>
+<div class="amount">{{ selected.tahmini_fiyat|sayi }} <small>₺</small></div><p>Tahmini ilan fiyatı · Aralık 2025</p>
+<div class="side-note"><strong>Benzer ilanlar</strong>{% if comps and comps.adet>=5 %}<p>{{ comps.adet|sayi }} ilanın ortanca fiyatı: <b>{{ comps.medyan|sayi }} ₺</b>. Aynı özelliklerde, ±1 model yılı ve ±30.000 km.</p>{% else %}<p>Bu araca yeterince benzeyen ilan yok; tahmini dikkatle yorumlayın.</p>{% endif %}</div>
+{% else %}<div class="result-empty"><span aria-hidden="true">₺</span><h2>Tahmin burada görünecek.</h2><p>Marka, model, yıl ve kilometre seçince tahmin hesaplanır ve geçmişe kaydedilir.</p></div>{% endif %}
+</div></section>
+{% if run %}{% set m=run.olcumler %}
+<section id="performans" class="major"><p class="section-no">03 / VERİ VE MODEL</p><h2>Sonuç nasıl ölçüldü?</h2><p class="muted">Benzer ilanlar aynı grupta tutuldu; Aralık 2025 içinde bağımsız grup testi yapıldı. Zaman serisi testi değildir.</p>
+<div class="kpis">
+<article><span>İşlenen ilan</span><strong>{{ m.toplam|sayi }}</strong><small>{{ m.ham_kayit|sayi }} ham kayıt</small></article>
+<article><span>Eğitim / Test</span><strong>{{ m.egitim|sayi }} <sup>/</sup> {{ m.test|sayi }}</strong><small>Ayrı ilan grupları</small></article>
+<article><span>Ortalama mutlak hata</span><strong>{{ m.mae|sayi }} ₺</strong><small>Seri/yıl medyanı: {{ m.temel_mae|sayi }} ₺</small></article>
+</div>
+<div class="pipeline"><span>PostgreSQL</span><b>→</b><span>Python · Random Forest</span><b>→</b><span>PostgreSQL · Tahmin kaydı</span></div>
+<details><summary>Yöntem, kaynak ve sınırlar</summary><p>Model; marka, seri, model, yıl, kilometre, yakıt, vites ve kasa tipini kullanır. İlan fiyatı modelin hedefidir. Eksik ve geçersiz kayıtlar ile tam tekrarlar çıkarıldı. Kondisyon, hasar ve pazarlık fiyatı modele dahil değildir.</p><p>Test RMSE: <strong>{{ m.rmse|sayi }} ₺</strong> · R²: <strong>{{ (m.r2*100)|yuzde }}%</strong></p><p><a href="https://github.com/masoudmaleki/used-car-temporal-ml#6-licence-and-citation">Veri: Melek, Melek ve Güvercin, Aralık 2025</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></details></section>
+{% endif %}
+<section id="gecmis" class="major"><p class="section-no">04 / POSTGRESQL KAYITLARI</p><h2>Tahmin geçmişi</h2>
+{% if latest %}<div class="table" tabindex="0" aria-label="Kaydedilen tahminler"><table><thead><tr><th>Kayıt</th><th>Araç</th><th>Yıl</th><th>Km</th><th>Tahmin</th><th>Zaman</th></tr></thead><tbody>
+{% for t in latest %}<tr><td><a href="/?tahmin={{ t.tahmin_id }}#sonuc">#{{ t.tahmin_id }}</a></td><td>{{ t.marka }} {{ t.seri }}</td><td>{{ t.yil }}</td><td>{{ t.kilometre|sayi }}</td><td>{{ t.tahmini_fiyat|sayi }} ₺</td><td>{{ t.zaman }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">Henüz tahmin kaydı yok.</p>{% endif %}
+</section>
+</div></main>
+<footer><div class="wrap"><strong>OtoDeğer TR</strong><span>Veritabanı ve makine öğrenmesi · Eğitim projesi</span></div></footer>
+<script type="application/json" id="arac-verileri">{{ catalog|tojson }}</script>
+</body></html>
